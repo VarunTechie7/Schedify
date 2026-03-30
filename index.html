@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedify - Smart Scheduling</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Schedify/assets/css/style.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script defer src="../Schedify/assets/js/script.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo-container">
+          <img src="../Schedify/assets/images/logo.png" alt="Schedify Logo" class="logo-img" />
+          <span class="logo-text">
+            <span>S</span><span>c</span><span>h</span><span>e</span><span>d</span><span>i</span><span>f</span><span>y</span>
+          </span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a href="#" class="login-btn" id="openLogin">Login</a>
+            <a href="#" class="signup-btn" id="openSignup">Sign Up</a>
+        </div>
+        <div class="nav-loggedin hidden" id="loggedin-user">
+          <i class="bi bi-person-circle" style="font-size: 1.5rem; color: #fff;"></i>
+          <span id="username-placeholder" style="color: #fff; font-weight: 600;"></span>
+          <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 class="hero-text">
+            <span class="line1">
+                <span>What</span> <span>if</span> <span>scheduling</span> <span>staff</span> 
+                <span>was</span> <span>quick</span> <span>and</span>
+            </span>
+            <span class="line2">
+                <span>stress-free?</span>
+            </span>
+        </h1>
+        <p class="fade-in">Let your team run smoothly while we handle the rest.</p>
+    
+        <div class="hero-buttons">
+            <a href="#" class="btn get-started" id="openSignup">Get Started</a>
+            <a href="demo.html" class="btn get-demo">Get a Demo</a>
+        </div>
+
+        <!-- Hero Button After Login -->
+        <div class="hero-buttons hidden" id="hero-loggedin">
+          <a href="php/timetable/dashboard.php" class="btn generate-btn">Generate Timetable</a>
+        </div>
+    </section>    
+
+    <img src="../Schedify/assets/images/faculty2.svg" alt="faculty" class="bottom-left-svg">
+
+<!-- Target Audience -->
+<section class="audience" id="features">
+    <div class="option active" id="college">
+        <img src="../Schedify/assets/images/college.svg" alt="College Icon" class="icon"> For College
+    </div>
+    <div class="option" id="school">
+        <img src="../Schedify/assets/images/school.svg" alt="School Icon" class="icon"> For School
+    </div>
+    <div class="option" id="coaching">
+        <img src="../Schedify/assets/images/coaching center.svg" alt="Coaching Icon" class="icon"> For Coaching Centers & Training Institutes
+    </div>
+</section>
+
+<section class="target-section">
+  <!-- College -->
+  <div class="target-content active" id="college-content">
+    <div class="target-text">
+      <h3><img src="../Schedify/assets/images/college.svg" class="target-icon"> For Colleges</h3>
+      <p>Say goodbye to complicated spreadsheets and manual scheduling. Effortlessly generate class and faculty timetables for multiple departments in a few clicks.</p>
+      <ul class="features">
+        <li>Department-wise schedule generation</li>
+        <li>Faculty-based period allocation</li>
+        <li>Avoid time overlaps and clashes</li>
+        <li>Export-ready format for quick use</li>
+      </ul>
+    </div>
+    <div class="target-image">
+      <img src="../Schedify/assets/images/for_college.png" alt="College">
+    </div>
+  </div>
+
+  <!-- School -->
+  <div class="target-content" id="school-content">
+    <div class="target-text">
+      <h3><img src="../Schedify/assets/images/school.svg" class="target-icon"> For Schools</h3>
+      <p>Instantly generate smart, optimized school timetables with just a few inputs.
+Designed to save time and avoid manual errors.</p>
+      <ul class="features">
+        <li>Class-wise timetable creation</li>
+        <li>Subject and teacher-based scheduling</li>
+        <li>Simple and quick setup</li>
+        <li>Clean exportable format</li>
+      </ul>
+    </div>
+    <div class="target-image">
+      <img src="../Schedify/assets/images/for_school.png" alt="School">
+    </div>
+  </div>
+
+  <!-- Coaching -->
+  <div class="target-content" id="coaching-content">
+    <div class="target-text">
+      <h3><img src="../Schedify/assets/images/coaching center.svg" class="target-icon"> For Coaching Centers</h3>
+      <p>Simplify scheduling for batches, subjects, and instructors — without the hassle.
+Generate structured timetables suited for flexible sessions.</p>
+      <ul class="features">
+        <li>Batch-wise timetable creation</li>
+        <li>Subject and trainer mapping</li>
+        <li>Customizable session duration</li>
+        <li>Easy-to-export schedule sheets</li>
+      </ul>
+    </div>
+    <div class="target-image">
+      <img src="../Schedify/assets/images/for_training.jpg" alt="Coaching Center">
+    </div>
+  </div>
+</section>
+
+   
+
+<section class="built-with">
+  <h2>Built with Schedify</h2>
+  <p class="quote">"Timetables made timeless."</p>
+
+  <div class="scroll-gallery">
+    <div class="row row-1">
+      <img src="assets/timetable1.png" alt="Timetable 1">
+      <img src="assets/timetable2.png" alt="Timetable 2">
+      <img src="assets/timetable3.png" alt="Timetable 3">
+      <img src="assets/timetable4.png" alt="Timetable 4">
+      <img src="assets/timetable5.png" alt="Timetable 5">
+    </div>
+    <div class="row row-2">
+      <img src="assets/timetable8.png" alt="Timetable 8">
+      <img src="assets/timetable9.png" alt="Timetable 9">
+      <img src="assets/timetable10.png" alt="Timetable 10">
+      <img src="assets/timetable11.png" alt="Timetable 11">
+      <img src="assets/timetable12.png" alt="Timetable 12">
+    </div>
+  </div>
+</section>
+
+
+<section class="how-it-works" id="how-it-works">
+  <h2><span>How</span> Schedify <span>Works</span></h2>
+  <p class="subtitle">Turn your scheduling chaos into clarity in just three powerful steps.</p>
+
+  <div class="steps-container">
+    <div class="connector-line desktop-only"></div>
+    <!-- Step 1 -->
+    <div class="step-box">
+      <div class="step-number">01</div>
+      <div class="step-icon gradient-pink">
+        <i class="fas fa-database"></i>
+      </div>
+      <h3>Upload Your Details</h3>
+      <p>Input staff, subjects, periods & preferences. We adapt to your institution’s unique needs.</p>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-box">
+      <div class="step-number">02</div>
+      <div class="step-icon gradient-blue">
+        <i class="fas fa-brain"></i>
+      </div>
+      <h3>Automated Magic</h3>
+      <p>No stress. No clashes. Just smart, optimized timetables within seconds.</p>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-box">
+      <div class="step-number">03</div>
+      <div class="step-icon gradient-green">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <h3>Export & Share</h3>
+      <p>Export in one click and circulate with your team or students instantly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Schedify -->
+<section class="why-schedify">
+  <h2 class="section-title split-gradient">
+    Why Choose <span class="highlight-text">Schedify</span>?
+  </h2>
+
+  <div class="reason-boxes">
+    <div class="reason-card fade-in">
+      <div class="symbol-icon gradient-blue">⚡</div>
+      <h3>Ridiculously Fast Scheduling</h3>
+      <p>Powered by AI that doesn’t take coffee breaks. Get conflict-free timetables in seconds — not hours.</p>
+    </div>
+
+    <div class="reason-card fade-in">
+      <div class="symbol-icon gradient-pink">🛠️</div>
+      <h3>Built for Your System</h3>
+      <p>Whether you're a school, college, or ninja training dojo — Schedify adapts to your structure, rules & chaos.</p>
+    </div>
+
+    <div class="reason-card fade-in">
+      <div class="symbol-icon gradient-green">🧠</div>
+      <h3>Effortless, Intuitive UI</h3>
+      <p>Designed to feel natural from the first click. Everything you need, exactly where you expect it — no clutter, just control.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <path fill="#3d478b" fill-opacity="1"
+      d="M0,160 C360,40 1080,280 1440,160 L1440,320 L0,320 Z">
+    </path>
+  </svg>
+</div>
+
+
+<!-- About Schedify Section -->
+<section class="about-schedify" id="about">
+  <div class="about-container">
+    <!-- Left Text Content -->
+    <div class="about-left">
+      <p class="about-tag">✨ ABOUT SCHEDIFY</p>
+      <h2 class="about-heading">
+        Automation <br />
+        <span class="gradient-text">Meets Education</span>
+      </h2>
+      <p class="about-subtext">
+        Manual scheduling is messy and time-consuming - Schedify was built to fix that.
+With intelligent automation at its core, Schedify streamlines the scheduling process, removing conflicts and chaos so you can focus on running your institution, not running after spreadsheets.
+      </p>
+
+      <div class="about-card mission-card">
+        <div class="icon-box pink-icon">🎯</div>
+        <div>
+          <h4>Our Mission</h4>
+          <p>To empower institutions with intelligent automation, freeing educators from manual scheduling and allowing them to focus on shaping minds.</p>
+        </div>
+      </div>
+
+      <div class="about-card vision-card">
+        <div class="icon-box blue-icon">🚀</div>
+        <div>
+          <h4>Our Vision</h4>
+          <p>A future where academic scheduling is seamless, smart, and stress-free — built for humans, driven by technology.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Image & Floating Stats -->
+    <div class="about-right">
+      <div class="image-container">
+        <img src="../Schedify/assets/images/About us.jpg" alt="Happy users" />
+        <div class="float-box schools">50+<br /><span>Happy Schools</span></div>
+        <div class="float-box ai">AI<br /><span>Powered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+  <div class="contact-wrapper">
+    <!-- Header -->
+    <div class="contact-header">
+      <h2>Get in <span class="gradient-text">Touch</span></h2>
+      <p>Ready to revolutionize your scheduling? We're here to help you get started.</p>
+    </div>
+
+    <div class="contact-content">
+      <!-- Left: Info Panel -->
+      <div class="contact-info">
+        <h3>Let's Start a Conversation</h3>
+        <p>
+          Whether you have questions about our features, need a custom demo,
+          or want to discuss pricing, our team is ready to help.
+        </p>
+
+        <div class="contact-method">
+          <span class="contact-icon email">📧</span>
+          <div>
+            <strong>Email Us</strong><br />
+            hello@schedify.com
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <span class="contact-icon phone">📞</span>
+          <div>
+            <strong>Call Us</strong><br />
+            +1 (555) 123-4567
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <span class="contact-icon location">📍</span>
+          <div>
+            <strong>Visit Us</strong><br />
+            Chennai, India
+          </div>
+        </div>
+
+        <div class="contact-response-box">
+          <div class="response-dot"></div>
+          <div>
+            <strong>Typically responds within 2 hours</strong><br />
+            Our support team is available Monday–Friday, 9 AM – 6 PM IST
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="contact-form-box">
+        <form class="contact-form">
+          <div class="input-row">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Email Address" required />
+          </div>
+          <input type="text" placeholder="Subject" required />
+          <textarea rows="5" placeholder="Tell us about your scheduling needs..." required></textarea>
+          <button type="submit"><i class="fa fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    <button class="back-to-top" id="backToTopBtn">&#8679;</button>
+
+<footer class="shedify-footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <div class="footer-logo">
+        <span class="logo-circle">S</span>
+        <h2>Shedify</h2>
+      </div>
+      <p>
+        Helping institutions schedule smarter - with automation that’s fast, flexible, and frustration free.
+      </p>
+      <div class="footer-socials">
+        <a href="#"><i class="fas fa-envelope"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <div class="footer-column">
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#">How It Works</a>
+        <a href="#">Pricing</a>
+        <a href="#">API</a>
+      </div>
+      <div class="footer-column">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 Shedify. All rights reserved.</p>
+    <div class="footer-policies">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Auth Popup Modal -->
+<div class="auth-popup-overlay" id="authPopup">
+  <div class="auth-popup-container">
+    <div class="auth-left video-bg">
+      <video autoplay muted loop playsinline>
+        <source src="../Schedify/assets/images/auth_bg.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+  </div>
+
+    <div class="auth-popup-right">
+      <button class="close-btn" id="closeAuthPopup">&times;</button>
+      <div class="auth-tabs">
+        <button id="loginTab" class="auth-tab active">Login</button>
+        <button id="signupTab" class="auth-tab">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active">
+        <h3>Login to Schedify</h3>
+        <input type="email" placeholder="📧 Email" required />
+        <input type="password" placeholder="🔐 Password" required />
+        <button type="submit" class="auth-submit">Login</button>
+        <p class="form-switch-text">Don't have an account? <span class="switch-link" id="switchToSignup">Sign Up</span></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="auth-form">
+        <h3>Create your Schedify account</h3>
+        <input type="text" name="name" placeholder="👤 Name" required />
+        <input type="email" name="email" placeholder="📧 Email" required />
+        <input type="password" name="password" placeholder="🔐 Password" required />
+        <button type="submit" class="auth-submit">Sign Up</button>
+        <p class="form-switch-text">Already have an account? <span class="switch-link" id="switchToLogin">Login</span></p>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<script>
+fetch('php/includes/auth_check.php')
+  .then(res => res.json())
+  .then(data => {
+    if (data.loggedIn) {
+      // Swap navbar
+      document.getElementById("auth-buttons").classList.add("hidden");
+      document.getElementById("loggedin-user").classList.remove("hidden");
+      document.getElementById("username-placeholder").innerText = data.username;
+
+      // Swap hero
+      document.getElementById("hero-default").classList.add("hidden");
+      document.getElementById("hero-loggedin").classList.remove("hidden");
+    }
+  });
+
+function logout() {
+  fetch('php/auth/logout.php')
+    .then(() => location.reload());
+}
+</script>
+
+
+</body>
+</html>
